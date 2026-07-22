@@ -86,6 +86,38 @@ body {
 .pub-date { font-weight: 700; font-size: 0.8rem; color: var(--accent); }
 .research-item h4 { font-size: 1.2rem; margin: 0.5rem 0; }
 .links a { color: var(--accent); text-decoration: none; font-weight: 600; }
+/* Styling for the project details list */
+.project-details-list {
+    list-style: none; /* Remove default bullets */
+    padding: 0;
+    margin: 1rem 0 1.5rem 0;
+}
+
+.project-details-list li {
+    position: relative;
+    padding-left: 1.2rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Add a custom minimalist bullet point */
+.project-details-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--accent); /* Uses your blue theme color */
+    font-weight: bold;
+}
+
+/* Ensure the tags sit nicely below the list */
+.p-tags {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
 
 /* PROJECT GRID */
 .modern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
