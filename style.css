@@ -120,11 +120,124 @@ body {
 }
 
 /* PROJECT GRID */
-.modern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.project-box { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px; transition: transform 0.3s, box-shadow 0.3s; }
-.project-box:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-.box-inner { padding: 1.5rem; }
-.p-tags span { background: #fff; border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-right: 5px; }
+/* --- Root Variables for preview (Adjust these to match your site's theme) --- */
+:root {
+    --bg-alt: #ffffff;
+    --border: #e5e7eb;
+    --border-hover: #cbd5e1;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --tag-bg: #f1f5f9;
+    --tag-text: #475569;
+    --accent: #3b82f6; /* Blue hover color */
+    --shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.1);
+}
+
+/* Section Header Styling */
+.section-label {
+    font-size: 1.75rem;
+    color: var(--text-main);
+    margin-bottom: 2rem;
+}
+
+/* PROJECT GRID */
+.modern-grid { 
+    display: grid; 
+    /* Automatically adjusts columns based on screen width */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 2rem; 
+}
+
+/* Project Card Base */
+.project-box { 
+    background: var(--bg-alt); 
+    border: 1px solid var(--border); 
+    border-radius: 16px; 
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover Effect */
+.project-box:hover { 
+    transform: translateY(-6px); 
+    box-shadow: var(--shadow); 
+    border-color: var(--border-hover);
+}
+
+/* Card Content Container */
+.box-inner { 
+    padding: 1.75rem; 
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Forces the inner box to take up the whole card */
+}
+
+/* Typography */
+.box-inner h5 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.box-inner p {
+    margin: 0 0 1.5rem 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex-grow: 1; /* Pushes the tags & links to the bottom of the card */
+}
+
+/* Tags Styling */
+.p-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.p-tags span { 
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 4px 12px; 
+    border-radius: 20px; /* Pill shape */
+    font-size: 0.75rem; 
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* Links / Footer */
+.links {
+    margin-top: auto; /* Ensures links sit at the very bottom */
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.links a svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+}
+
+/* Link Hover Effect */
+.links a:hover {
+    color: var(--accent);
+}
+
+.links a:hover svg {
+    transform: scale(1.1); /* Slightly enlarge the icon on hover */
+}
 
 /* SKILLS SECTION STYLES (NEW) */
 .skills-wrapper { display: grid; gap: 2rem; }
@@ -148,9 +261,92 @@ body {
 }
 
 /* CONTACT CARD */
-.contact-card { background: var(--text-main); color: white; padding: 3rem; border-radius: 20px; text-align: center; }
-.contact-card .serif-title { color: white; font-size: 2rem; }
-.email-link { display: inline-block; margin-top: 1.5rem; font-size: 1.5rem; color: var(--accent); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
+/* :root {
+    --bg-light: #f9f9f9; /* Change to your background color */
+} */
+
+.contact-section {
+    padding: 100px 20px;
+    background-color: var(--bg-light);
+}
+
+.contact-card {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--text-main); /* Your dark color */
+    color: white;
+    padding: 4rem 3rem;
+    border-radius: 32px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle background accent */
+.contact-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    filter: blur(100px);
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.contact-card .serif-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.contact-sub {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.6;
+}
+
+.email-link {
+    font-size: 1.5rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.email-link:hover {
+    gap: 18px;
+    border-bottom-color: var(--accent);
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.email-link:hover .arrow-icon {
+    transform: translateX(5px);
+}
 
 /* FOOTER */
 .modern-footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
